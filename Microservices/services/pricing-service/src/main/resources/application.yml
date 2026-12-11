@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: pricing-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/airline_pricing_db
+    username:
+    password:

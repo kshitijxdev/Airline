@@ -1,0 +1,16 @@
+server:
+  port: 5005
+spring:
+  application:
+    name: flight-ops-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/airline_flight_db
+    username: postgres
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    show_sql: true

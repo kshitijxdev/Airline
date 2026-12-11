@@ -30,6 +30,7 @@ public class CityMapper {
                 .countryCode(city.getCountryCode())
                 .countryName(city.getName())
                 .regionCode(city.getRegionCode())
+                .timeZoneId(city.getTimeZoneId())
                 .build();
     }
 

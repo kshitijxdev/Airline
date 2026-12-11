@@ -16,17 +16,17 @@ public interface CityRepository extends JpaRepository<City,Long> {
 
     @Query(value = """
             select*from city c where c.name ilike concat('%', :keyword, '%') or
-            c.cityCode ilike concat('%', :keyword, '%') or
-            c.countryCode ilike concat('%', :keyword, '%') or
-            c.countryName ilike concat('%', :keyword, '%') or
-            c.regionCode ilike concat('%', :keyword, '%')
+            c.city_Code ilike concat('%', :keyword, '%') or
+            c.country_Code ilike concat('%', :keyword, '%') or
+            c.country_Name ilike concat('%', :keyword, '%') or
+            c.region_Code ilike concat('%', :keyword, '%')
             """,
             countQuery = """
                     select count(*) from city c where c.name ilike concat('%', :keyword, '%') or 
-                    c.cityCode ilike concat('%', :keyword, '%') or
-                    c.countryCode ilike concat('%', :keyword, '%') or
-                    c.countryName ilike concat('%', :keyword, '%') or
-                    c.regionCode ilike concat('%', :keyword, '%')
+                    c.city_Code ilike concat('%', :keyword, '%') or
+                    c.country_Code ilike concat('%', :keyword, '%') or
+                    c.country_Name ilike concat('%', :keyword, '%') or
+                    c.region_Code ilike concat('%', :keyword, '%')
                     """,
             nativeQuery = true)
     Page<City> searchByKeyword(@Param("keyword") String keyword, Pageable pageable);

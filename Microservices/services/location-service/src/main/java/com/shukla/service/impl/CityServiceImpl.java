@@ -1,10 +1,11 @@
-package com.shukla.service;
+package com.shukla.service.impl;
 
 import com.shukla.mapper.CityMapper;
 import com.shukla.model.City;
 import com.shukla.payload.request.CityRequest;
 import com.shukla.payload.response.CityResponse;
 import com.shukla.repository.CityRepository;
+import com.shukla.service.CityService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
@@ -14,7 +15,7 @@ import org.springframework.data.domain.Pageable;
 
 @Service
 @RequiredArgsConstructor
-public class CityServiceImpl implements CityService{
+public class CityServiceImpl implements CityService {
 
     private final CityRepository cityRepository;
 
