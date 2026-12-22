@@ -1,7 +1,16 @@
+server:
+  port: 5007
 spring:
   application:
     name: pricing-service
   datasource:
     url: jdbc:postgresql://localhost:5432/airline_pricing_db
-    username:
-    password:
+    username: postgres
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: update
+  properties:
+    hibernate:
+      format_sql: true
+  show_sql: true

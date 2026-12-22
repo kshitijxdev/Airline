@@ -14,14 +14,15 @@ public class FlightResponse {
 
     private Long id;
     private String flightNumber;
-    private AirlineResponse airlineResponse;
-    private AircraftResponse aircraftResponse;
-    private AirportResponse airportResponse;
+    private AirlineResponse airline;
+    private AircraftResponse aircraft;
+    private AirportResponse departureAirport;
+    private AirportResponse arrivalAirport;
     private LocalDateTime departureTime;
     private LocalDateTime arrivalTime;
     private FlightStatus status;
     private Double lowestPrice;
-    private Integer totatlAvailableSeats;
+    private Integer totalAvailableSeats;
     private Instant createdAt;
     private Instant updatedAt;
 }

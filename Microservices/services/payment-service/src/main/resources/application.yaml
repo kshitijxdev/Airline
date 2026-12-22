@@ -1,0 +1,22 @@
+server:
+  port: 5013
+spring:
+  application:
+    name: payment-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/airline_payment_db
+    username: postgres
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show_sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+razorpay:
+  api:
+    key:
+
+

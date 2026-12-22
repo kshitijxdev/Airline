@@ -4,7 +4,7 @@ import com.shukla.enums.FlightStatus;
 import com.shukla.payload.request.FlightRequest;
 import com.shukla.payload.response.FlightResponse;
 import org.springframework.data.domain.Page;
-import java.awt.print.Pageable;
+import org.springframework.data.domain.Pageable;
 
 public interface FlightService {
 
@@ -17,7 +17,7 @@ public interface FlightService {
     FlightResponse getFlightById(Long id);
     FlightResponse updateFlight(Long id, FlightRequest request);
     FlightResponse changeStatus(Long id, FlightStatus status);
-    void deleteFlight(Long id);
+    void deleteFlight(Long airlineId, Long id);
 
 
 }

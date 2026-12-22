@@ -21,8 +21,8 @@ public class FlightMapper {
     }
 
     public static FlightResponse toResponse(Flight flight,
-                                            AircraftResponse aircraftResponse,
-                                            AirlineResponse airlineResponse,
+                                            AircraftResponse aircraft,
+                                            AirlineResponse airline,
                                             AirportResponse departureAirport,
                                             AirportResponse arrivalAirport){
         if(flight==null)return null;
@@ -30,10 +30,31 @@ public class FlightMapper {
         return FlightResponse.builder()
                 .id(flight.getId())
                 .flightNumber(flight.getFlightNumber())
-                .airlineResponse(AirlineResponse.builder()
-                        .id(flight.getId())
-                        .build())
+                .airline(airline)
+                .aircraft(aircraft)
+                .departureAirport(departureAirport)
+                .arrivalAirport(arrivalAirport)
+                .status(flight.getStatus())
+                .createdAt(flight.getCreatedAt())
+                .updatedAt(flight.getUpdatedAt())
                 .build();
+    }
+
+    public static void updateEntity(FlightRequest request,
+                                    Flight existing){
+
+        if(request==null || existing==null)return;
+        if (request.getFlightNumber() != null) existing
+                .setFlightNumber(request.getFlightNumber());
+        if (request.getAircraftId() != null) existing
+                .setAircraftId(request.getAircraftId());
+        if (request.getDepartureAirportId() != null) existing
+                .setDepartureAirportId(request.getDepartureAirportId());
+        if (request.getArrivalAirportId() != null) existing
+                .setArrivalAirportId(request.getArrivalAirportId());
+        if (request.getStatus() != null) existing
+                .setStatus(request.getStatus());
+
     }
 
 }
